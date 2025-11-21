@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tetris (Mobile Ready)</title>
+<style>
+  /* --- existing styles from before --- */
+  /* ... keep everything from the previous file ... */
+
+  /* Extra styles for mobile touch controls */
+  #touch-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #touch-controls button {
+    appearance: none;
+    border: 1px solid #2a355e;
+    background: #182042;
+    color: #e7e9ff;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #touch-controls button:active {
+    background: #1b2550;
+  }
+  @media (max-width: 600px) {
+    #touch-controls {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- left panel unchanged -->
+    <div class="panel">
+      <!-- controls info and buttons -->
+      <!-- ... same as before ... -->
+    </div>
+
+    <div class="panel" style="position: relative;">
+      <div class="title">Tetris <small>mobile ready</small></div>
+      <canvas id="board" width="300" height="600"></canvas>
+      <div id="touch-controls">
+        <button onclick="move(-1,0)">◀️</button>
+        <button onclick="rotate(1)">🔄</button>
+        <button onclick="move(1,0)">▶️</button>
+        <button onclick="softDrop()">⬇️</button>
+        <button onclick="hardDrop()">⏬</button>
+        <button onclick="holdPiece()">📦</button>
+      </div>
+      <div class="gameover" id="overlay">
+        <!-- gameover card unchanged -->
+      </div>
+    </div>
+
+    <!-- right panel unchanged -->
+    <div class="panel">
+      <!-- stats and next/hold canvases -->
+    </div>
+  </div>
+
+<script>
+/* --- keep all the JavaScript from the previous file --- */
+/* The only change: expose functions globally so buttons can call them */
+
+window.move = move;
+window.rotate = rotate;
+window.softDrop = softDrop;
+window.hardDrop = hardDrop;
+window.holdPiece = holdPiece;
+
+/* rest of the script unchanged */
+</script>
+</body>
+</html>
+
